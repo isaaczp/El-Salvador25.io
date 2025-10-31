@@ -1,0 +1,629 @@
+/* ========================================================= */
+/* 1. RESET Y BASE - Asegura la Adaptabilidad Global */
+/* ========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Paleta de colores consistente */
+    --color-fondo-oscuro: #0d0d0d;
+    --color-principal: #007bff;
+    --color-texto: #fff;
+    --color-acento-menu: rgba(0, 6, 39, 0.95);
+}
+
+/* Base de la tipografía para usar REM */
+html {
+    font-size: 62.5%; /* 1rem = 10px */
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--color-fondo-oscuro);
+    color: var(--color-texto);
+    font-size: 1.6rem; /* 16px */
+    margin: 0;
+    /* QUITAMOS overflow: hidden; para que el contenido de la página pueda scrollear */
+    min-height: 100vh;
+}
+
+/* ========================================================= */
+/* 2. CONTENEDOR PRINCIPAL (Mobile-First) */
+/* Se apila verticalmente en móviles */
+/* ========================================================= */
+
+.main-container {
+    width: 100vw;
+    height: auto;
+    min-height: 100vh;
+    background-color: rgba(0, 6, 41, 0.5);
+    border-radius: 0;
+    box-shadow: none;
+    display: flex;
+    /* Dirección vertical para vista de móvil */
+    flex-direction: column; 
+    overflow: visible; 
+    z-index: 10;
+}
+
+.background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top right, #3a3a3a, #1a1a1a);
+    opacity: 0.6;
+    z-index: 0;
+}
+
+.main-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    /* Dirección vertical para vista de móvil */
+    flex-direction: column;
+}
+
+/* ========================================================= */
+/* 3. MENÚ OFF-CANVAS (Ajuste para Móvil) */
+/* ========================================================= */
+
+.offcanvas {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 90%;
+    max-width: 320px; /* Límite de ancho */
+    height: 100%;
+    background: var(--color-acento-menu);
+    color: var(--color-texto);
+    transition: left 0.4s ease;
+    z-index: 1500;
+    padding: 2rem;
+}
+
+.offcanvas.open {
+    left: 0;
+}
+
+.offcanvas-content {
+    position: relative;
+    height: 100%;
+    overflow-y: auto; /* Permitir scroll dentro del menú si es muy largo */
+}
+
+.offcanvas-content h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid white;
+    padding-bottom: 0.5rem;
+}
+
+.offcanvas-content ul {
+    list-style: none;
+    margin-top: 2rem;
+    padding: 0;
+}
+
+.offcanvas-content ul li {
+    margin-bottom: 0.5rem; 
+}
+
+.offcanvas-content ul li a {
+    display: block; 
+    text-decoration: none; 
+    color: white; 
+    padding: 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.5s;
+    font-size: 1.6rem;
+}
+
+.offcanvas-content ul li a:hover {
+    background: #e6e6ff33; 
+    color: var(--color-texto);
+    font-weight: normal;
+}
+
+.top-navigation-buttons {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los botones se envuelvan */
+    gap: 1rem; 
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.nav-btn {
+    flex-grow: 1;
+    flex-basis: calc(50% - 0.5rem); /* Dos botones por fila en móvil */
+    text-align: center;
+    text-decoration: none;
+    padding: 1.2rem 0.5rem; /* Más padding para facilitar el tap */
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1.4rem;
+}
+
+.nav-btn:hover {
+    background: #e6e6ff33;
+    color: white;
+}
+
+#reservarBtn {
+    background: rgba(16, 0, 87, 0.767);
+    color: #fffafa;
+    border: none;
+    width: 100%;
+    padding: 1.2rem;
+    margin-top: 3rem;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1.6rem;
+}
+
+#reservarBtn:hover {
+    background: #000000;
+}
+
+#closeMenu {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 2.8rem;
+    cursor: pointer;
+    color: white;
+}
+
+
+/* --- Estilos para el Acordeón --- */
+#zoneMenu {
+    padding: 0;
+}
+
+.dropdown-header {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 1.2rem;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    transition: background 0.3s;
+    font-size: 1.6rem;
+}
+
+.dropdown-header:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.arrow {
+    font-size: 1.4rem;
+    transition: transform 0.3s;
+}
+
+.dropdown-header.active .arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown-content {
+    max-height: 0; 
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 0 0 5px 5px;
+}
+
+.dropdown-content ul {
+    list-style: none;
+    padding: 0; 
+    margin: 0;
+}
+
+.dropdown-content ul li a {
+    padding: 0.8rem 1.2rem;
+    font-size: 1.5rem;
+}
+
+/* ========================================================= */
+/* 4. SECCIÓN HERO Y DETALLES (Mobile-First) */
+/* ========================================================= */
+
+.hero-section {
+    width: 100%;
+    height: 65vh; /* 65% del viewport height para que la lista quepa debajo */
+    min-height: 300px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+.hero-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6);
+    transform: scale(1.05);
+    transition: transform 0.5s ease-in-out;
+}
+
+.info-overlay {
+    position: relative;
+    z-index: 2;
+    color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding-bottom: 1rem;
+    box-sizing: border-box;
+}
+
+.header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-top: 2rem;
+}
+
+.department-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #f0f0f0;
+    letter-spacing: 1px;
+    margin-left: 0; /* Eliminado el margen en móvil */
+}
+
+.options {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-right: 0;
+}
+
+.label-hd, .label-age {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #bbb;
+}
+
+.menu-icon {
+    width: 2.5rem;
+    height: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    cursor: pointer;
+}
+
+.menu-icon span {
+    display: block;
+    width: 100%;
+    height: 0.2rem;
+    background-color: #fff;
+    border-radius: 2px;
+}
+
+.details-section {
+    position: relative;
+    padding-left: 0;
+    max-width: 100%; 
+    margin-bottom: 1.5rem;
+    margin-left: 0;
+}
+
+.details-section h1 {
+    font-size: 3rem; /* Título más compacto */
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+    animation: fadeInSlideUp 0.7s ease-out forwards;
+}
+
+.details-section p {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: #c0c0c0;
+    margin-bottom: 1rem;
+    /* Limitamos a 3 líneas para ahorrar espacio en móvil */
+    max-height: 7.2rem; 
+    overflow: hidden;
+    text-overflow: ellipsis; 
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.contact-button {
+    background-color: rgba(16, 0, 87, 0.767);
+    color: #fff;
+    border: none;
+    padding: 1.2rem 2rem;
+    border-radius: 8px;
+    font-size: 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+    animation: fadeIn 0.9s ease-out forwards;
+}
+
+.contact-button:hover {
+    background-color: #0057b388;
+    transform: translateY(-3px);
+}
+
+/* ========================================================= */
+/* 5. LISTA LATERAL (Móvil: debajo de Hero) */
+/* ========================================================= */
+
+.side-list-container {
+    width: 100%; /* Ocupa todo el ancho */
+    height: auto;
+    min-height: 35vh; /* Altura mínima para mostrar bien la lista */
+    background-color: #1a1a1a; /* Fondo sólido oscuro para móvil */
+    backdrop-filter: none;
+    border-radius: 0;
+    padding: 2rem 0;
+    overflow-y: visible; /* Permitimos el scroll en el body si es necesario */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    
+}
+
+.side-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0 1rem;
+    z-index: 9;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border-radius: 8px;
+    margin-right: 0;
+    z-index: 10;
+}
+
+.list-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.list-item.active {
+    background-color: rgba(0, 123, 255, 0.2);
+    border-left: 3px solid #007bff;
+    transform: translateX(0);
+}
+
+.item-number {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #aaa;
+}
+
+.list-item img {
+    width: 8rem;
+    height: 5rem;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.item-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #f0f0f0;
+    line-height: 1.3;
+}
+
+.item-duration {
+    font-size: 1.3rem;
+    color: #b0b0b0;
+}
+
+/* ========================================================= */
+/* 6. MEDIA QUERIES PARA RESPONSIVIDAD (Tablet y Escritorio) */
+/* ========================================================= */
+
+/* Optimización para modo Horizontal (Landscape) en móviles pequeños */
+@media (max-width: 767px) and (orientation: landscape) {
+    .hero-section {
+        height: 55vh; /* Reduce el hero para darle más espacio a la lista */
+    }
+    .side-list-container {
+        min-height: 45vh; /* Aumenta el espacio de la lista */
+    }
+    .details-section h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Tablet y Escritorio (a partir de 768px) */
+@media (min-width: 768px) {
+    
+    /* Restauramos el contenedor principal al layout de escritorio */
+    .main-container {
+        width: 90vw;
+        max-width: 1200px;
+        height: 90vh;
+        min-height: 600px; /* Altura mínima consistente */
+        border-radius: 20px;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+        margin: 5vh auto;
+        flex-direction: row; /* Diseño horizontal (Hero | Lista) */
+        overflow: hidden; /* Oculta el scroll fuera del contenedor */
+    }
+
+    .main-content {
+        flex-direction: row;
+    }
+
+    /* Restauramos el hero */
+    .hero-section {
+        flex: 1; 
+        min-height: 100%;
+        height: 100%;
+        padding: 3rem;
+    }
+
+    .details-section {
+        padding-left: 2rem; 
+        max-width: 60%; 
+        margin-left: 2rem;
+    }
+    
+    .details-section h1 {
+        font-size: 3.5rem; 
+    }
+
+    .details-section p {
+        font-size: 1.7rem; /* Texto más grande en escritorio */
+        -webkit-line-clamp: 4; 
+    }
+
+    /* Restauramos la barra lateral */
+    .side-list-container {
+        width: 35rem; /* Ancho fijo para barra lateral de escritorio (350px) */
+        height: 100%;
+        min-height: auto;
+        background-color: rgba(16, 0, 87, 0.425);
+        backdrop-filter: blur(10px);
+        border-radius: 0 20px 20px 0;
+        padding: 2rem 0;
+        overflow-y: auto; /* Activamos el scroll interno para la lista */
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Restauramos el scrollbar personalizado (solo visible en dispositivos grandes) */
+    .side-list-container::-webkit-scrollbar {
+        width: 0.8rem;
+        display: block;
+    }
+
+    .side-list-container::-webkit-scrollbar-track {
+        background: #2a2a2a;
+        border-radius: 1rem;
+    }
+
+    .side-list-container::-webkit-scrollbar-thumb {
+        background-color: #555;
+        border-radius: 1rem;
+        border: 0.2rem solid #2a2a2a;
+    }
+
+    .side-list {
+        padding-right: 1.5rem;
+    }
+}
+
+/* ========================================================= */
+/* 7. ANIMACIONES */
+/* ========================================================= */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInSlideUp {
+    from { opacity: 0; transform: translateY(2rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes aparecerModal {
+    from { opacity: 0; transform: translateY(-2rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Cuadro modal de contacto --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.55);
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: white;
+    padding: 2.5rem 3rem;
+    border-radius: 1.5rem;
+    max-width: 40rem;
+    width: 90%;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    animation: aparecerModal 0.3s ease;
+    position: relative;
+    color: #333; /* Color oscuro para el texto dentro del modal blanco */
+}
+
+.modal-content h2 {
+    font-size: 2rem;
+    color: #003366;
+    margin-bottom: 1rem;
+}
+
+.modal-content p {
+    font-size: 1.6rem;
+    color: #333;
+    margin: 0.8rem 0;
+}
+
+#closeModal {
+    position: absolute;
+    right: 1.5rem;
+    top: 1rem;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+#closeModal:hover {
+    color: #e00;
+}
